@@ -1,0 +1,13 @@
+node_modules/
+.git/
+.chrome-*/
+cdp-chrome/
+.DS_Store
+Thumbs.db
+NUL
+*.log
+
+# Local browser diagnostics and captured session data
+cdp-*
+diagnostic-*
+cache-monitor-*.png

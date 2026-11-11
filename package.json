@@ -1,0 +1,44 @@
+{
+  "name": "@local/dsh-cache-monitor",
+  "version": "1.2.0",
+  "private": false,
+  "description": "DSH sidebar cache monitor for the current conversation, with per-request cache and token details.",
+  "keywords": ["dsh", "deepseek-runtime", "plugin", "cache", "token-usage"],
+  "license": "MIT",
+  "author": "Vhow123",
+  "homepage": "https://github.com/Vhow123/dsh-cache-monitor#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vhow123/dsh-cache-monitor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Vhow123/dsh-cache-monitor/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg"],
+  "dependencies": {
+    "zod": "^4.4.3"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-api-session-controller"
+      ]
+    }
+  }
+}
