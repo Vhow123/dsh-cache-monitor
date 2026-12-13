@@ -90,7 +90,7 @@ window.__ModuleLoader__.load({
       return h('div', { className: 'dcm-request' },
         h('div', { className: 'dcm-request-head' },
           h('span', { className: 'dcm-request-id' }, `${t('request')} #${count - index}`),
-          h('span', { className: 'dcm-request-kind' }, `T${request.turn + 1} · S${request.step + 1}`),
+          h('span', { className: 'dcm-request-kind' }, `T${request.turn} · S${request.step}`),
           h('span', { className: `dcm-rate${hitRate(request) === 0 ? ' dcm-zero' : ''}` }, percent(request))),
         h('div', { className: 'dcm-token-grid' },
           h(Token, { label: t('cacheRead'), value: request.cacheReadTokens }),
